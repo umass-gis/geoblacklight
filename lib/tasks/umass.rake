@@ -1,5 +1,24 @@
 # frozen_string_literal: true
 
+if Rails.env.local?
+  desc 'Run solr'
+  task solr: :environment do
+    SolrWrapper.wrap do |solr|
+      solr.with_collection do
+        docs = Dir['spec/fixtures/files/**/*.json'].flat_map { |f| JSON.parse(File.read(f)) }
+        Blacklight.default_index.connection.add docs
+        Blacklight.default_index.connection.commit
+        puts 'Solr running at http://localhost:8983/solr/blacklight-core/, ^C to exit'
+        begin
+          sleep
+        rescue Interrupt
+          puts 'Shutting down...'
+        end
+      end
+    end
+  end
+end
+
 desc 'Run test suite'
 task :ci do
   shared_solr_opts = { managed: true, verbose: true, persist: false, download_dir: 'tmp' }
@@ -82,14 +101,14 @@ namespace :umass do
   namespace :index do
     desc 'Put all sample data into solr'
     task :seed => :environment do
-      docs = Dir['test/fixtures/files/**/*.json'].map { |f| JSON.parse File.read(f) }.flatten
+      docs = Dir['spec/fixtures/files/**/*.json'].map { |f| JSON.parse File.read(f) }.flatten
       Blacklight.default_index.connection.add docs
       Blacklight.default_index.connection.commit
     end
 
     desc 'Put umass sample data into solr'
     task :umass => :environment do
-      docs = Dir['test/fixtures/files/umass_documents/*.json'].map { |f| JSON.parse File.read(f) }.flatten
+      docs = Dir['spec/fixtures/files/umass_documents/*.json'].map { |f| JSON.parse File.read(f) }.flatten
       Blacklight.default_index.connection.add docs
       Blacklight.default_index.connection.commit
     end

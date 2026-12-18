@@ -30,20 +30,23 @@ group :development do
   gem 'rack-mini-profiler'
   gem 'rubocop', require: false
   gem 'rubocop-capybara', require: false
-  gem 'rubocop-minitest', require: false
   gem 'rubocop-performance', require: false
   gem 'rubocop-rails', require: false
   gem 'rubocop-rake', require: false
+  gem 'rubocop-rspec', require: false
+  gem 'rubocop-rspec_rails', require: false
   gem 'spring'
   gem 'web-console'
 end
 
 group :development, :test do
   gem 'debug', platforms: %i[mri windows], require: 'debug/prelude'
+  gem 'rspec-rails'
   gem 'solr_wrapper'
 end
 
 group :test do
   gem 'capybara'
   gem 'selenium-webdriver'
+  gem 'simplecov', require: false
 end
