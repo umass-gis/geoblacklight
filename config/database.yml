@@ -18,7 +18,6 @@ default: &default
   port: <%= ENV['MYSQL_PORT'] || 3306 %>
   username: <%= ENV['MYSQL_USER'] %>
   password: <%= ENV['MYSQL_PASSWORD'] %>
-  socket: /tmp/mysql.sock
 
 development:
   <<: *default
