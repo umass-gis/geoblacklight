@@ -5,10 +5,13 @@ if Rails.env.local?
   task solr: :environment do
     SolrWrapper.wrap do |solr|
       solr.with_collection do
-        docs = Dir['spec/fixtures/files/**/*.json'].flat_map { |f| JSON.parse(File.read(f)) }
-        Blacklight.default_index.connection.add docs
-        Blacklight.default_index.connection.commit
-        puts 'Solr running at http://localhost:8983/solr/blacklight-core/, ^C to exit'
+        docs = Dir['spec/fixtures/files/**/*.json'].flat_map { |f| JSON.parse(File.read(f), allow_duplicate_key: true) }
+        Blacklight.default_index.connection.tap do |conn|
+          conn.add docs
+          conn.commit
+        end
+        puts 'Listening on http://localhost:8983/solr/blacklight-core/'
+        puts 'Use Ctrl-C to stop'
         begin
           sleep
         rescue Interrupt
