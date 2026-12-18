@@ -102,3 +102,4 @@ dist/
 .env.*
 
 /coverage/
+/spec/examples.txt

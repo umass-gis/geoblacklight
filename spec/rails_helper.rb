@@ -38,6 +38,13 @@ RSpec.configure do |config|
     solr.create(solr.config.collection_options)
   end
 
+  config.before do
+    Blacklight.default_index.connection.tap do |conn|
+      conn.delete_by_query('*:*')
+      conn.commit
+    end
+  end
+
   at_exit do
     next if solr.nil?
 
