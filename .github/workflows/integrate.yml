@@ -1,6 +1,8 @@
 name: integrate
 on:
   push:
+    branches:
+      - main
   pull_request:
 jobs:
   rspec:
