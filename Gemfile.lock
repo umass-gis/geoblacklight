@@ -111,9 +111,6 @@ GEM
       rack-test (>= 0.6.3)
       regexp_parser (>= 1.5, < 3.0)
       xpath (~> 3.2)
-    capybara-screenshot (1.0.26)
-      capybara (>= 1.0, < 4)
-      launchy
     childprocess (4.1.0)
     coderay (1.1.3)
     concurrent-ruby (1.3.8)
@@ -234,8 +231,6 @@ GEM
       kaminari-core (= 1.2.2)
     kaminari-core (1.2.2)
     language_server-protocol (3.17.0.6)
-    launchy (2.5.2)
-      addressable (~> 2.8)
     lint_roller (1.1.0)
     listen (3.9.0)
       rb-fsevent (~> 0.10, >= 0.10.3)
@@ -530,41 +525,39 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  blacklight (~> 7.0)
+  blacklight
   blacklight_range_limit
-  bootsnap (>= 1.4.4)
-  bootstrap (~> 4.6)
-  capybara (>= 3.26)
-  capybara-screenshot
+  bootsnap
+  bootstrap (~> 4.6.0)
+  capybara
   debug
   devise
-  devise-guests (~> 0.6)
+  devise-guests
   dotenv-rails
-  geoblacklight (~> 4.5)
-  jbuilder (~> 2.7)
+  geoblacklight (~> 4.5.0)
+  jbuilder
   jquery-rails
-  listen (~> 3.3)
-  mysql2 (~> 0.5.7)
-  puma (~> 7.2)
-  rack-mini-profiler (~> 2.0)
-  rails (~> 8.0)
-  rsolr (>= 1.0, < 3)
+  listen
+  mysql2
+  puma
+  rack-mini-profiler
+  rails (~> 8.0.0)
+  rsolr
   rubocop
   rubocop-capybara
   rubocop-minitest
   rubocop-performance
   rubocop-rails
   rubocop-rake
-  sass-rails (>= 6)
+  sass-rails
   selenium-webdriver
-  solr_wrapper (>= 0.3)
+  solr_wrapper
   spring
-  sprockets (< 4.0)
-  turbolinks (~> 5)
+  sprockets
+  turbolinks (~> 5.2.0)
   twitter-typeahead-rails (= 0.11.1.pre.corejavascript)
-  tzinfo-data
   vite_rails (~> 3.0)
-  web-console (>= 4.1.0)
+  web-console
   webpacker (~> 5.0)
 
 RUBY VERSION
