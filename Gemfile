@@ -2,7 +2,7 @@
 
 source 'https://rubygems.org'
 
-ruby '3.3.9'
+ruby file: '.ruby-version'
 
 gem 'blacklight'
 gem 'blacklight_range_limit'
