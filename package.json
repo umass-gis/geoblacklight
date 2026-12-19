@@ -6,7 +6,6 @@
     "chart.js": "^4.5.0"
   },
   "devDependencies": {
-    "run-pty": "*",
     "sass-embedded": "^1.90.0",
     "vite": "^8.4.4",
     "vite-plugin-rails": "^0.5.0",

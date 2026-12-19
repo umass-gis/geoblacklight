@@ -27,6 +27,7 @@ gem 'vite_rails', '~> 3.0'
 gem 'webpacker', '~> 5.0'
 
 group :development do
+  gem 'brakeman', require: false
   gem 'listen'
   gem 'rack-mini-profiler'
   gem 'rubocop', require: false
@@ -36,7 +37,6 @@ group :development do
   gem 'rubocop-rake', require: false
   gem 'rubocop-rspec', require: false
   gem 'rubocop-rspec_rails', require: false
-  gem 'spring'
   gem 'web-console'
 end
 

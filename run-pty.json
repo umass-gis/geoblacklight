@@ -1,9 +1,0 @@
-[
-  {
-    "command": ["bin/rails", "geoblacklight:server"],
-    "status": {
-      "Listening on": null
-    },
-    "defaultStatus": ["⏳", "S"]
-  }
-]

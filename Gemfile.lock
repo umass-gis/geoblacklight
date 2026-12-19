@@ -101,6 +101,8 @@ GEM
     bootstrap (4.6.2.1)
       autoprefixer-rails (>= 9.1.0)
       popper_js (>= 1.16.1, < 2)
+    brakeman (8.1.1)
+      racc
     builder (3.3.0)
     capybara (3.40.0)
       addressable
@@ -472,7 +474,6 @@ GEM
       ostruct
       retriable
       ruby-progressbar
-    spring (4.4.0)
     sprockets (3.7.5)
       base64
       concurrent-ruby (~> 1.0)
@@ -551,6 +552,7 @@ DEPENDENCIES
   blacklight_range_limit
   bootsnap
   bootstrap (~> 4.6.0)
+  brakeman
   capybara
   debug
   devise
@@ -577,7 +579,6 @@ DEPENDENCIES
   selenium-webdriver
   simplecov
   solr_wrapper
-  spring
   sprockets
   trilogy
   turbolinks (~> 5.2.0)
