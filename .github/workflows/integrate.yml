@@ -39,7 +39,7 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      - run: bin/rails db:setup
+      - run: bin/rails db:create db:schema:load test:prepare
       - uses: actions/cache@v4
         with:
           path: tmp/solr/downloads
