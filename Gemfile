@@ -24,7 +24,6 @@ gem 'trilogy'
 gem 'turbolinks', '~> 5.2.0'
 gem 'twitter-typeahead-rails', '0.11.1.pre.corejavascript'
 gem 'vite_rails', '~> 3.0'
-gem 'webpacker', '~> 5.0'
 
 group :development do
   gem 'brakeman', require: false
