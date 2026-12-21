@@ -1,10 +1,11 @@
-version: 9.10.1
-validate: false
-instance_dir: tmp/solr
-download_dir: tmp/solr
-
-# Place any default configuration for solr_wrapper here
-port: <%= ENV['SOLR_URL'] %>
+# <% env = ENV.fetch('RAILS_ENV', 'development') %>
+# <% port = ENV.fetch('SOLR_PORT', env == 'test' ? 8985 : 8983) %>
+version: 9.2.1
+port: <%= port %>
+instance_dir: <%= "./tmp/solr/#{env}" %>
+download_dir: ./tmp/solr/downloads
+verbose: true
 collection:
-  dir: solr/conf/
+  persist: false
+  dir: ./solr
   name: blacklight-core

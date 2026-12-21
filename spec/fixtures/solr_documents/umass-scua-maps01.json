@@ -1,0 +1,56 @@
+{
+    "dct_title_s": "Historical Maps of Massachusetts",
+    "dct_description_sm": [
+      "Historical maps of Massachusetts held by the Robert S. Cox Special Collections and University Archives Research Center (SCUA) at the University of Massachusetts Amherst Libraries."
+    ],
+    "dct_language_sm": [
+        "eng"
+    ],
+    "schema_provider_s": "UMass",
+    "gbl_resourceClass_sm": [
+        "Collections",
+        "Maps"
+    ],
+    "gbl_resourceType_sm": [
+        "Cadastral maps",
+        "Cartographic materials",
+        "Fire insurance maps",
+        "Outline maps",
+        "Road maps",
+        "Tourist maps"
+    ],
+    "dct_subject_sm": [
+        "Historical maps"
+    ],
+    "dct_temporal_sm": [
+        "19th century",
+        "20th century"
+    ],
+    "gbl_indexYear_im": [
+        1826,
+        1877,
+        1884,
+        1901,
+        1910
+    ],
+    "dct_spatial_sm": [
+        "Massachusetts"
+    ],
+    "locn_geometry": "ENVELOPE(-73.5082, -69.8601, 42.763, 41.21)",
+    "dcat_bbox": "ENVELOPE(-73.5082, -69.8601, 42.763, 41.21)",
+    "dct_rights_sm": [
+        "Requests to publish, redistribute, or replicate this material should be addressed to the Robert S. Cox Special Collections and University Archives, University of Massachusetts Amherst Libraries. For more information, see <a href=\"http://scua.library.umass.edu/services-at-scua/permissions/\">http://scua.library.umass.edu/services-at-scua/permissions/</a>."
+    ],
+    "dct_rightsHolder_sm": [
+        "Robert S. Cox Special Collections and University Archives, University of Massachusetts Amherst Libraries"
+    ],
+    "dct_accessRights_s": "Public",
+    "dct_references_s": "{\"http://schema.org/url\":\"https://credo.library.umass.edu/search?q=genres:%22Maps%22\"}",
+    "id": "umass-scua-maps01",
+    "dct_identifier_sm": [
+        "scua-maps01"
+    ],
+    "gbl_mdModified_dt": "2026-12-09T15:00:00Z",
+    "gbl_mdVersion_s": "Aardvark",
+    "gbl_suppressed_b": false
+  }
