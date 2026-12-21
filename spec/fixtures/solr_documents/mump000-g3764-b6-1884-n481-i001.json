@@ -1,0 +1,68 @@
+{
+    "dct_title_s": "Tourist Map of Boston Harbor, MA, 1884",
+    "dct_alternative_sm": [
+      "New and complete map of Boston Bay & Harbor, with all surrounding points of interest, 1884"
+    ],
+    "dct_description_sm": [
+        "Map created for the United States Hotel in 1884, highlighting ferry routes and railway lines to tourist destinations around Boston Harbor. Text boxes advertise the United States Hotel - 'Unequalled by any hotel in Boston.' The map is not to scale; Boston itself is slightly enlarged, and the coastline is not accurate especially around Nahant. The map was scanned and manually georeferenced by staff at UMass Amherst Libraries. Coordinate system: NAD 1983 State Plane Massachusetts Mainland (EPSG 26986)."
+    ],
+    "dct_language_sm": [
+        "eng"
+    ],
+    "dct_creator_sm": [
+        "Geo. H. Walker & Co."
+    ],
+    "dct_publisher_sm": [
+        "Tilly Haynes"
+    ],
+    "schema_provider_s": "UMass",
+    "gbl_resourceClass_sm": [
+        "Maps"
+    ],
+    "gbl_resourceType_sm": [
+        "Tourist maps"
+    ],
+    "dct_subject_sm": [
+        "Historical maps"
+    ],
+    "dcat_theme_sm": [
+        "Society",
+        "Transportation"
+    ],
+    "dct_temporal_sm": [
+        "1884"
+    ],
+    "dct_issued_s": "1884",
+    "gbl_indexYear_im": [
+        1884
+    ],
+    "dct_spatial_sm": [
+        "Boston Harbor, MA",
+        "Boston, MA",
+        "Suffolk County, MA"
+    ],
+    "locn_geometry": "POLYGON((-71.104360 42.4634707,-71.161042 42.2812625,-70.823111 42.2229150,-70.765507 42.4049573,-71.104360 42.4634707))",
+    "dcat_bbox": "ENVELOPE(-71.161042,-70.765507,42.4634707,42.2229150)",
+    "pcdm_memberOf_sm": [
+        "umass-scua-maps01"
+    ],
+    "dct_rights_sm": [
+        "Requests to publish, redistribute, or replicate this material should be addressed to the Robert S. Cox Special Collections and University Archives, University of Massachusetts Amherst Libraries. For more information, see <a href=\"http://scua.library.umass.edu/services-at-scua/permissions/\">http://scua.library.umass.edu/services-at-scua/permissions/</a>. "
+    ],
+    "dct_rightsHolder_sm": [
+        "Robert S. Cox Special Collections and University Archives, University of Massachusetts Amherst Libraries"
+    ],
+    "dct_accessRights_s": "Public",
+    "dct_format_s": "GeoTIFF",
+    "gbl_fileSize_s": "32.2 MB",
+    "dct_references_s": "{\"http://schema.org/url\":\"https://credo.library.umass.edu/view/full/mump000-g3764-b6-1884-n481-i001\",\"http://schema.org/downloadUrl\":[{\"url\":\"https://credo.library.umass.edu/media/mump000-g3764-b6-1884-n481-i001.reference.tif\",\"label\":\"GeoTIFF\"},{\"url\":\"https://credo.library.umass.edu/images/resize/full/mump000-g3764-b6-1884-n481-i001_00001.jpg\",\"label\":\"High-Res JPG\"}],\"http://iiif.io/api/image\":\"https://credo.library.umass.edu/iiif/mump000-g3764-b6-1884-n481-i001_00001.tif/info.json\"}",
+    "id": "umass-mump000-g3764-b6-1884-n481-i001",
+    "dct_identifier_sm": [
+        "mump000-g3764-b6-1884-n481-i001"
+    ],
+    "gbl_mdModified_dt": "2026-12-09T15:00:00Z",
+    "gbl_mdVersion_s": "Aardvark",
+    "gbl_suppressed_b": false,
+    "gbl_georeferenced_b": true,
+    "umass_geonameID_s": "4937076"
+  }
