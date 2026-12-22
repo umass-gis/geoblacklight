@@ -22,7 +22,7 @@ gem 'sass-rails'
 gem 'sprockets'
 gem 'trilogy'
 gem 'twitter-typeahead-rails', '0.11.1.pre.corejavascript'
-gem 'vite_rails', '~> 3.0'
+gem 'vite_rails'
 
 group :development do
   gem 'brakeman', require: false
