@@ -10,7 +10,11 @@ namespace :geoblacklight do
     Rake::Task['geoblacklight:solr:seed'].clear
     desc 'Put sample data into solr'
     task seed: :environment do
-      Rake::Task['geoblacklight:index:seed'].invoke('remote')
+      Rake::Task['geoblacklight:index:seed'].tap do |task|
+        task.invoke
+        task.reenable
+        task.invoke('remote')
+      end
     end
   end
 end
