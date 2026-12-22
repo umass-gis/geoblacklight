@@ -57,10 +57,10 @@ managed and hosted by the University Libraries.
 ### Scripts
 
 ```bash
-bin/rails geoblacklight:server # run development server
-bin/rspec                      # run tests
-bin/rubocop                    # ruby linter
-bin/setup                      # setup script
+bin/dev     # run development server
+bin/rspec   # run tests
+bin/rubocop # ruby linter
+bin/setup   # setup script
 ```
 
 ## Contributing
