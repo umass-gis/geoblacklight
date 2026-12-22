@@ -1,12 +1,10 @@
 {
   "dependencies": {
     "@geoblacklight/frontend": "< 5",
-    "blacklight-range-limit": "*",
-    "chart.js": "*"
+    "blacklight-range-limit": "*"
   },
   "devDependencies": {
     "run-pty": "*",
-    "sass-embedded": "*",
     "vite": "*",
     "vite-plugin-rails": "*",
     "vite-plugin-ruby": "*"
