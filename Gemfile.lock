@@ -491,9 +491,6 @@ GEM
     trilogy (2.13.3)
       bigdecimal
     tsort (0.2.0)
-    turbolinks (5.2.1)
-      turbolinks-source (~> 5.2)
-    turbolinks-source (5.2.0)
     twitter-typeahead-rails (0.11.1.pre.corejavascript)
       actionpack (>= 3.1)
       jquery-rails
@@ -578,7 +575,6 @@ DEPENDENCIES
   solr_wrapper
   sprockets
   trilogy
-  turbolinks (~> 5.2.0)
   twitter-typeahead-rails (= 0.11.1.pre.corejavascript)
   vite_rails (~> 3.0)
   web-console
