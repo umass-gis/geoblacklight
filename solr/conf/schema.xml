@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schema name="geoblacklight-schema" version="4.0">
+<schema name="geoblacklight-schema" version="1.6">
   <uniqueKey>id</uniqueKey>
   <fields>
     <field name="_version_" type="long"   stored="true" indexed="true"/>
     <field name="timestamp" type="date"   stored="true" indexed="true" default="NOW"/>
-    <field name="id"      type="string" stored="true" indexed="true" required="true"/><!-- deprecated -->
+    <field name="id"        type="string" stored="true" indexed="true" required="true"/>
 
     <!-- core generated fields -->
     <field name="text" type="text_en" stored="false" indexed="true" multiValued="true"
                        termVectors="true" termPositions="true" termOffsets="true" />
 
     <!-- Spatial Field Type: Represents the exent of the resource and powers map search functionality.
-     Value can be any valid WKT or ENVELOPE String:
-       <field name="locn_geometry">POLYGON((1 8, 1 9, 2 9, 2 8, 1 8))</field>
-       <field name="locn_geometry">ENVELOPE(-117.312, -115.39, 84.31, 83.1)</field> -->
+      Value can be any valid WKT or ENVELOPE String:
+        <field name="locn_geometry">POLYGON((1 8, 1 9, 2 9, 2 8, 1 8))</field>
+        <field name="locn_geometry">ENVELOPE(-117.312, -115.39, 84.31, 83.1)</field> -->
     <field name="locn_geometry" type="location_geo3d" stored="true" indexed="true"/>
 
     <!-- Spatial Field Type: The bounding box of the resource. Used in overlap ratio boosting.
-     Value must be an ENVELOPE String:
-       <field name="dcat_bbox">ENVELOPE(-117.312, -115.39, 84.31, 83.1)</field> -->
+      Value must be an ENVELOPE String:
+        <field name="dcat_bbox">ENVELOPE(-117.312, -115.39, 84.31, 83.1)</field> -->
     <field name="dcat_bbox" type="location_rpt" stored="true" indexed="true"/>
 
     <!-- Spatial Field Type: Used to display the center point of a resource. -->
@@ -66,15 +66,15 @@
     <fieldType name="string"  class="solr.StrField"  sortMissingLast="true" />
     <fieldType name="boolean" class="solr.BoolField" sortMissingLast="true"/>
 
-    <fieldType name="int"    class="solr.TrieIntField"     precisionStep="8" positionIncrementGap="0"/>
-    <fieldType name="float"  class="solr.TrieFloatField"   precisionStep="8" positionIncrementGap="0"/>
-    <fieldType name="long"   class="solr.TrieLongField"    precisionStep="8" positionIncrementGap="0"/>
-    <fieldType name="double" class="solr.TrieDoubleField"  precisionStep="8" positionIncrementGap="0"/>
+    <fieldType name="int"    class="solr.IntPointField"    docValues="true"/>
+    <fieldType name="float"  class="solr.FloatPointField"  docValues="true"/>
+    <fieldType name="long"   class="solr.LongPointField"   docValues="true"/>
+    <fieldType name="double" class="solr.DoublePointField" docValues="true"/>
 
     <!-- The format for this date field is of the form 1995-12-31T23:59:59Z.
          The trailing "Z" designates UTC time and is mandatory.
-         A Trie based date field for faster date range queries and date faceting. -->
-    <fieldType name="date" class="solr.TrieDateField" precisionStep="6" positionIncrementGap="0"/>
+         A Point based date field for faster date range queries and date faceting. -->
+    <fieldType name="date" class="solr.DatePointField" docValues="true"/>
 
     <!-- A DateRange based date field for truly faster date range queries. -->
     <fieldType name="dateRange" class="solr.DateRangeField"/>
@@ -98,7 +98,8 @@
       </analyzer>
       <analyzer type="query">
         <tokenizer class="solr.StandardTokenizerFactory"/>
-        <filter class="solr.SynonymFilterFactory" synonyms="synonyms.txt" ignoreCase="true" expand="true"/>
+        <filter class="solr.SynonymGraphFilterFactory" synonyms="synonyms.txt" ignoreCase="true" expand="true"/>
+        <filter class="solr.FlattenGraphFilterFactory"/>
         <filter class="solr.StopFilterFactory" ignoreCase="true" words="stopwords_en.txt"/>
         <filter class="solr.LowerCaseFilterFactory"/>
         <filter class="solr.EnglishPossessiveFilterFactory"/>
@@ -155,25 +156,36 @@
   </types>
 
   <!-- for scoring formula -->
-  <copyField source="dct_spatial_sm"     dest="dct_spatial_tmi"     maxChars="10000"/>
-  <copyField source="dct_temporal_sm"    dest="dct_temporal_tmi"    maxChars="10000"/>
-  <copyField source="dct_creator_sm"      dest="dct_creator_tmi"      maxChars="1000"/>
-  <copyField source="dct_description_sm"   dest="dct_description_tmi"   maxChars="10000"/>
-  <copyField source="dct_format_s"        dest="dct_format_ti"        maxChars="100"/>
-  <copyField source="dct_identifier_sm"    dest="dct_identifier_tmi"    maxChars="100"/>
-  <copyField source="dct_publisher_sm"     dest="dct_publisher_tmi"     maxChars="1000"/>
-  <copyField source="dct_accessRights_s"        dest="dct_accessRights_ti"        maxChars="100"/>
-  <copyField source="schema_provider_s"   dest="dct_provider_ti"   maxChars="1000"/>
-  <copyField source="dct_subject_sm"      dest="dct_subject_tmi"      maxChars="10000"/>
-  <copyField source="dct_title_s"         dest="dct_title_ti"         maxChars="1000"/>
-  <copyField source="dct_isPartOf_sm"    dest="dct_isPartOf_tmi"    maxChars="1000"/>
+  <copyField source="dct_spatial_sm"       dest="dct_spatial_tmi"      maxChars="10000"/>
+  <copyField source="dct_temporal_sm"      dest="dct_temporal_tmi"     maxChars="10000"/>
+  <copyField source="dct_creator_sm"       dest="dct_creator_tmi"      maxChars="1000"/>
+  <copyField source="dct_description_sm"   dest="dct_description_tmi"  maxChars="10000"/>
+  <copyField source="dct_publisher_sm"     dest="dct_publisher_tmi"    maxChars="1000"/>
+  <copyField source="dct_subject_sm"       dest="dct_subject_tmi"      maxChars="10000"/>
+  <copyField source="dct_title_s"          dest="dct_title_ti"         maxChars="1000"/>
+  <copyField source="dct_isPartOf_sm"      dest="dct_isPartOf_tmi"     maxChars="1000"/>
   <copyField source="gbl_resourceClass_sm" dest="gbl_resourceClass_tmi" maxChars="100"/>
   <copyField source="gbl_resourceType_sm"  dest="gbl_resourceType_tmi"  maxChars="1000"/>
-  <copyField source="id"       dest="id_ti"       maxChars="100"/>
 
-  <!-- core text search -->
-  <copyField source="*_s"                dest="text" />
-  <copyField source="*_sm"               dest="text" />
+  <!-- core text search: an explicit list rather than *_s / *_sm, so references,
+       rights, access and relationship fields don't match keyword searches -->
+  <copyField source="dct_title_s"          dest="text" />
+  <copyField source="dct_alternative_sm"   dest="text" />
+  <copyField source="dct_description_sm"   dest="text" />
+  <copyField source="dct_subject_sm"       dest="text" />
+  <copyField source="dcat_keyword_sm"      dest="text" />
+  <copyField source="dcat_theme_sm"        dest="text" />
+  <copyField source="dct_spatial_sm"       dest="text" />
+  <copyField source="dct_temporal_sm"      dest="text" />
+  <copyField source="dct_creator_sm"       dest="text" />
+  <copyField source="dct_publisher_sm"     dest="text" />
+  <copyField source="gbl_resourceClass_sm" dest="text" />
+  <copyField source="gbl_resourceType_sm"  dest="text" />
+  <copyField source="dct_identifier_sm"    dest="text" />
+  <copyField source="schema_provider_s"    dest="text" />
+  <copyField source="dct_format_s"         dest="text" />
+  <copyField source="dct_issued_s"         dest="text" />
+  <copyField source="gbl_displayNote_sm"   dest="text" />
 
   <!-- for sorting text fields -->
   <copyField source="schema_provider_s"   dest="schema_provider_sort"/>
