@@ -1,6 +1,6 @@
 # <% env = ENV.fetch('RAILS_ENV', 'development') %>
 # <% port = ENV.fetch('SOLR_PORT', env == 'test' ? 8985 : 8983) %>
-version: 9.2.1
+version: 10.1.0
 port: <%= port %>
 instance_dir: <%= "./tmp/solr/#{env}" %>
 download_dir: ./tmp/solr/downloads
