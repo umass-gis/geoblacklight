@@ -31,6 +31,7 @@ end
 
 group :development do
   gem 'brakeman', require: false
+  gem 'kamal', require: false
   gem 'listen'
   gem 'rack-mini-profiler'
   gem 'rubocop', require: false

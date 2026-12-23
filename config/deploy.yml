@@ -1,0 +1,31 @@
+# <% def user_for(host) = Net::SSH::Config.for(host).fetch(:user, ENV.fetch('USER', nil)) %>
+
+service: geoblacklight
+image: umass-gis/geoblacklight
+registry:
+  server: ghcr.io
+  username: not_needed
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+builder:
+  arch: amd64
+  provenance: false
+  sbom: false
+labels:
+  org.opencontainers.image.source: "https://github.com/umass-gis/geoblacklight"
+servers:
+  web:
+    - some-server.admin.umass.edu # TODO: Fill me in.
+proxy:
+  ssl: true
+  host: geodata.library.umass.edu
+env:
+  clear:
+    TZ: America/New_York
+  secret:
+    - RAILS_MASTER_KEY
+ssh:
+  user: <%= user_for 'some-server.admin.umass.edu' %>
+volumes:
+  - "geoblacklight_log:/rails/log"
+  - "geoblacklight_storage:/rails/storage"
