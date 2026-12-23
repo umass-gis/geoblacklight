@@ -1,6 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "docker:pinDigests",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "packageRules": [
+    {
+      "groupName": "geoblacklight",
+      "matchPackageNames": ["geoblacklight", "@geoblacklight/frontend"],
+      "separateMajorMinor": false
+    }
   ]
 }
