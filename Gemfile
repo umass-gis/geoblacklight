@@ -24,6 +24,10 @@ gem 'sqlite3'
 gem 'twitter-typeahead-rails', '0.11.1.pre.corejavascript'
 gem 'vite_rails'
 
+group :production do
+  gem 'solid_queue'
+end
+
 group :development do
   gem 'brakeman', require: false
   gem 'listen'

@@ -12,6 +12,8 @@ AllCops:
     - config/environments/**/*
     - db/schema.rb
     - db/migrate/**/*
+    - db/queue_schema.rb
+    - db/queue_migrate/**/*
     - vendor/**/*
   NewCops: enable
 
