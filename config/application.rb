@@ -25,7 +25,5 @@ module Geoportal
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
-
-    config.google_analytics = ENV.fetch('GOOGLE_ANALYTICS', nil)
   end
 end
