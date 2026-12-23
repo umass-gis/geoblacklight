@@ -2,7 +2,7 @@
 
 source 'https://rubygems.org'
 
-ruby file: '.ruby-version'
+ruby '3.3.14'
 
 gem 'blacklight'
 gem 'blacklight_range_limit'
@@ -12,12 +12,14 @@ gem 'devise'
 gem 'devise-guests'
 gem 'dotenv-rails'
 gem 'geoblacklight', '~> 4.5.0'
+gem 'image_processing'
 gem 'jbuilder'
 gem 'jquery-rails'
 gem 'json', '< 3'
 gem 'puma'
 gem 'rails', '~> 8.1.0'
 gem 'rsolr'
+gem 'ruby-vips'
 gem 'sass-rails'
 gem 'sprockets'
 gem 'sqlite3'
@@ -26,6 +28,7 @@ gem 'vite_rails'
 
 group :production do
   gem 'solid_queue'
+  gem 'thruster'
 end
 
 group :development do
