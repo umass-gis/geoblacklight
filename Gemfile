@@ -20,7 +20,7 @@ gem 'rails', '~> 8.1.0'
 gem 'rsolr'
 gem 'sass-rails'
 gem 'sprockets'
-gem 'trilogy'
+gem 'sqlite3'
 gem 'twitter-typeahead-rails', '0.11.1.pre.corejavascript'
 gem 'vite_rails'
 

@@ -15,40 +15,20 @@ managed and hosted by the University Libraries.
    mise settings add idiomatic_version_file_enable_tools java node ruby
    ```
 
-2. Install and configure mysql.
-
-   ```bash
-   brew install mysql
-   brew services start mysql
-   ```
-
-   You'll likely want a local admin user to simplify login.
-
-   ```bash
-   sudo mysql -u root
-   ```
-
-   ```sql
-   CREATE USER '<YOUR_USER_ACCOUNT>'@'localhost' IDENTIFIED BY '';
-   GRANT ALL PRIVILEGES ON *.* TO '<YOUR_USER_ACCOUNT'@'localhost' WITH GRANT OPTION;
-   FLUSH PRIVILEGES;
-   EXIT;
-   ```
-
-3. Clone the repository.
+2. Clone the repository.
 
    ```
    git clone git@github.com:/umass-gis/geoblacklight.git
    cd geoblacklight
    ```
 
-4. Install java, node and ruby via mise.
+3. Install java, node and ruby via mise.
 
    ```bash
    mise install
    ```
 
-5. Run the setup script.
+4. Run the setup script.
 
    ```bash
    bin/setup

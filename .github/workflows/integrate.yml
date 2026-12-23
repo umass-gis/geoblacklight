@@ -15,16 +15,8 @@ jobs:
       - run: bundle exec brakeman --no-pager
   rspec:
     runs-on: ubuntu-latest
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ALLOW_EMPTY_PASSWORD: 1
-        ports:
-          - 3306:3306
     env:
       RAILS_ENV: test
-      DATABASE_URL: trilogy://root@127.0.0.1:3306/rails_test
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
