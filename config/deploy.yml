@@ -1,4 +1,4 @@
-# <% def user_for(host) = Net::SSH::Config.for(host).fetch(:user, ENV.fetch('USER', nil)) %>
+# <% host = 'some-server.admin.umass.edu' %> TODO: Fill me in.
 
 service: geoblacklight
 image: umass-gis/geoblacklight
@@ -15,7 +15,7 @@ labels:
   org.opencontainers.image.source: "https://github.com/umass-gis/geoblacklight"
 servers:
   web:
-    - some-server.admin.umass.edu # TODO: Fill me in.
+    - <%= host %>
 proxy:
   ssl: true
   host: geodata.library.umass.edu
@@ -25,7 +25,16 @@ env:
   secret:
     - RAILS_MASTER_KEY
 ssh:
-  user: <%= user_for 'some-server.admin.umass.edu' %>
+  user: <%= Net::SSH::Config.for(host).fetch(:user, ENV.fetch('USER', nil)) %>
 volumes:
   - "geoblacklight_log:/rails/log"
   - "geoblacklight_storage:/rails/storage"
+accessories:
+  solr:
+    image: solr:10.1.0
+    host: <%= host %>
+    cmd: solr-precreate geoblacklight geoblacklight
+    files:
+      - solr:/opt/solr/server/solr/configsets/geoblacklight
+    volumes:
+      - solr_data:/var/solr
