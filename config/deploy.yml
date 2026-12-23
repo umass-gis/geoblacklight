@@ -1,4 +1,4 @@
-# <% host = 'some-server.admin.umass.edu' %> TODO: Fill me in.
+# <% host = 'geodata.library.umass.edu' %>
 
 service: geoblacklight
 image: umass-gis/geoblacklight
@@ -18,7 +18,7 @@ servers:
     - <%= host %>
 proxy:
   ssl: true
-  host: geodata.library.umass.edu
+  host: <%= host %>
 env:
   clear:
     TZ: America/New_York
@@ -33,8 +33,10 @@ accessories:
   solr:
     image: solr:10.1.0
     host: <%= host %>
-    cmd: solr-precreate geoblacklight geoblacklight
+    cmd: solr-precreate geoblacklight /configsets/geoblacklight
     files:
-      - solr:/opt/solr/server/solr/configsets/geoblacklight
+      # <% Dir.glob('solr/conf/**/*').select { |file| File.file?(file) }.each do |file| %>
+      - <%= file %>:/configsets/geoblacklight/<%= file.delete_prefix('solr/') %>
+      # <% end %> 
     volumes:
-      - solr_data:/var/solr
+      - geoblacklight-solr_data:/var/solr
