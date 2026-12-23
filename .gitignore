@@ -6,7 +6,8 @@
 /public/assets/
 /public/vite-dev/
 /spec/examples.txt
-/storage/
+/storage/**/*
+!/storage/.keep
 /tmp/
 
 *.key
