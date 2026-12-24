@@ -8,8 +8,6 @@ gem 'blacklight'
 gem 'blacklight_range_limit'
 gem 'bootsnap', require: false
 gem 'bootstrap', '~> 4.6.0'
-gem 'devise'
-gem 'devise-guests'
 gem 'dotenv-rails'
 gem 'geoblacklight', '~> 4.5.0'
 gem 'jbuilder'
