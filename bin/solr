@@ -1,0 +1,37 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require 'net/http'
+
+fork do
+  require_relative '../config/environment'
+
+  ready = 60.times.any? do |attempt|
+    sleep 1 unless attempt.zero?
+    Blacklight.default_index.ping
+  rescue StandardError
+    false
+  end
+  raise 'Timed out waiting for Solr core' unless ready
+
+  require 'rake'
+  Rails.application.load_tasks
+
+  Rake::Task['geoblacklight:index:seed'].tap do |task|
+    task.invoke
+    task.reenable
+    task.invoke('remote')
+  end
+rescue StandardError, SystemExit => e
+  warn "Seeding failed: #{e.message}"
+  Process.kill('TERM', Process.ppid)
+ensure
+  exit!
+end
+
+exec 'container',
+     'run',
+     '--rm',
+     '--publish', '8983:8983',
+     '--volume', "#{File.expand_path('../solr/conf', __dir__)}:/opt/solr/conf",
+     'solr:10.1.0', 'solr-precreate', 'blacklight-core', '/opt/solr/conf'
