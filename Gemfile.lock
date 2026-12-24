@@ -341,7 +341,7 @@ GEM
       logger (~> 1.5)
       track_open_instances (~> 0.1)
     public_suffix (7.1.0)
-    puma (8.2.0)
+    puma (8.2.1)
       nio4r (~> 2.0)
     raabro (1.5.0)
     racc (1.8.1)
