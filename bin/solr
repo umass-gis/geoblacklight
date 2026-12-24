@@ -1,0 +1,43 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../config/environment'
+
+if Rails.env.development?
+  fork do
+    ready = 60.times.any? do |attempt|
+      sleep 1 unless attempt.zero?
+      Blacklight.default_index.ping
+    rescue StandardError
+      false
+    end
+    raise 'Timed out waiting for Solr core' unless ready
+
+    require 'rake'
+    Rails.application.load_tasks
+
+    Rake::Task['geoblacklight:index:seed'].tap do |task|
+      task.invoke
+      task.reenable
+      task.invoke('remote')
+    end
+
+    puts 'Indexing complete'
+  rescue StandardError, SystemExit => e
+    warn "Indexing failed: #{e.message}"
+    Process.kill('TERM', Process.ppid)
+  ensure
+    exit!
+  end
+end
+
+docker = system('which', 'container', out: File::NULL) ? 'container' : 'docker'
+port = Blacklight.default_index.connection.uri.port
+core = File.basename(Blacklight.default_index.connection.uri.path)
+
+exec docker,
+     'run',
+     '--rm',
+     '--publish', "#{port}:8983",
+     '--volume', "#{File.expand_path('../solr/conf', __dir__)}:/opt/solr/conf",
+     'solr:10.1.0', 'solr-precreate', core, '/opt/solr/conf'
