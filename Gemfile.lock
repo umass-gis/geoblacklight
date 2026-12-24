@@ -81,7 +81,6 @@ GEM
     autoprefixer-rails (10.6.1.0)
       execjs (~> 2)
     base64 (0.3.0)
-    bcrypt (3.1.22)
     bigdecimal (4.1.4)
     bindex (0.8.1)
     blacklight (7.43.3)
@@ -130,14 +129,6 @@ GEM
     deep_merge (1.2.2)
     deprecation (1.1.0)
       activesupport
-    devise (5.0.4)
-      bcrypt (~> 3.0)
-      orm_adapter (~> 0.1)
-      railties (>= 7.0)
-      responders
-      warden (~> 1.2.3)
-    devise-guests (0.8.3)
-      devise
     diff-lcs (1.6.2)
     dotenv (3.2.0)
     dotenv-rails (3.2.0)
@@ -304,7 +295,6 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-musl)
       racc (~> 1.4)
-    orm_adapter (0.5.0)
     ostruct (0.6.3)
     parallel (2.3.0)
     parser (3.3.14.0)
@@ -390,9 +380,6 @@ GEM
     regexp_parser (2.13.4)
     reline (0.8.0)
       io-console (~> 0.9)
-    responders (3.2.1)
-      actionpack (>= 7.0)
-      railties (>= 7.0)
     retriable (5.0.2)
     rgeo (3.1.0)
     rgeo-geojson (2.2.0)
@@ -538,8 +525,6 @@ GEM
       mutex_m
       rack-proxy (>= 0.6.1)
       zeitwerk (~> 2.2)
-    warden (1.2.9)
-      rack (>= 2.0.9)
     web-console (4.3.0)
       actionview (>= 8.0.0)
       bindex (>= 0.4.0)
@@ -571,8 +556,6 @@ DEPENDENCIES
   brakeman
   capybara
   debug
-  devise
-  devise-guests
   dotenv-rails
   geoblacklight (~> 4.5.0)
   jbuilder
