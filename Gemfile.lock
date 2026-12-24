@@ -78,8 +78,6 @@ GEM
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     ast (2.4.3)
-    autoprefixer-rails (10.6.1.0)
-      execjs (~> 2)
     base64 (0.3.0)
     bcrypt_pbkdf (1.1.2)
     bcrypt_pbkdf (1.1.2-arm64-darwin)
@@ -103,9 +101,8 @@ GEM
       view_component (>= 2.54, < 5)
     bootsnap (1.27.0)
       msgpack (~> 1.5)
-    bootstrap (4.6.2.1)
-      autoprefixer-rails (>= 9.1.0)
-      popper_js (>= 1.16.1, < 2)
+    bootstrap (5.3.8)
+      popper_js (>= 2.11.8, < 3)
     brakeman (8.1.1)
       racc
     builder (3.3.0)
@@ -325,7 +322,7 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
-    popper_js (1.16.1)
+    popper_js (2.11.8)
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
@@ -589,7 +586,7 @@ DEPENDENCIES
   blacklight
   blacklight_range_limit
   bootsnap
-  bootstrap (~> 4.6.0)
+  bootstrap (~> 5.3.0)
   brakeman
   capybara
   debug
