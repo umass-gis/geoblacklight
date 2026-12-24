@@ -1,9 +1,5 @@
-name: integrate
 on:
-  push:
-    branches:
-      - main
-  pull_request:
+  workflow_call:
 jobs:
   brakeman:
     runs-on: ubuntu-latest
