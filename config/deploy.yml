@@ -1,4 +1,4 @@
-# <% server = 'some-server.umass.edu' %>
+# <% server = 'some-server.umass.edu' %> # TODO: Fill in.
 
 service: geoblacklight
 image: umass-gis/geoblacklight
