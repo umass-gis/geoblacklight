@@ -1,8 +1,15 @@
 [
   {
-    "command": ["bin/rails", "geoblacklight:server"],
+    "command": ["bin/rails", "server"],
     "status": {
       "Listening on": null
+    },
+    "defaultStatus": ["⏳", "S"]
+  },
+  {
+    "command": ["bin/solr"],
+    "status": {
+      "Indexing complete": null
     },
     "defaultStatus": ["⏳", "S"]
   },
