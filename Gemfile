@@ -19,7 +19,7 @@ gem 'rsolr'
 gem 'sass-rails'
 gem 'sprockets'
 gem 'sqlite3'
-gem 'twitter-typeahead-rails', '0.11.1.pre.corejavascript'
+gem 'twitter-typeahead-rails', '0.11.1'
 gem 'vite_rails'
 
 group :production do
