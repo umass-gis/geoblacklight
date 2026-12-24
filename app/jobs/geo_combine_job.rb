@@ -11,7 +11,7 @@ class GeoCombineJob < ApplicationJob
     indexer = GeoCombine::Indexer.new
     withdrawls = GeoCombine::Withdrawals.new(ogm_path:)
 
-    harvester.pull('edu.harvard') # TODO: Update to UMass when ready.
+    harvester.pull('edu.umass')
     indexer.index(harvester.docs_to_index)
     withdrawls.apply(harvester:, indexer:)
   end

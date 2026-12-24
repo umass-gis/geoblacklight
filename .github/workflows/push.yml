@@ -1,0 +1,16 @@
+name: push
+permissions:
+  contents: read
+on:
+  push:
+    branches:
+      - main
+jobs:
+  integrate:
+    uses: ./.github/workflows/integrate.yml
+  deploy:
+    needs: integrate
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/deploy.yml

@@ -13,7 +13,3 @@
 
 // Required by GeoBlacklight
 //= require geoblacklight
-
-// UMass
-//= require analytics
-

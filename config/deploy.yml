@@ -1,0 +1,43 @@
+# <% server = 'some-server.umass.edu' %> # TODO: Fill in.
+
+service: geoblacklight
+image: umass-gis/geoblacklight
+registry:
+  server: ghcr.io
+  username: not_needed
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+builder:
+  arch: amd64
+  provenance: false
+  sbom: false
+labels:
+  org.opencontainers.image.source: "https://github.com/umass-gis/geoblacklight"
+servers:
+  web:
+    - <%= server %>
+proxy:
+  ssl: true
+  host: geodata.library.umass.edu
+env:
+  clear:
+    SOLR_URL: "http://geoblacklight-solr:8983/solr/geoblacklight"
+    TZ: America/New_York
+  secret:
+    - RAILS_MASTER_KEY
+ssh:
+  user: <%= Net::SSH::Config.for(server).fetch(:user, ENV.fetch('USER', nil)) %>
+volumes:
+  - "geoblacklight_log:/rails/log"
+  - "geoblacklight_storage:/rails/storage"
+accessories:
+  solr:
+    image: solr:10.1.0
+    host: <%= server %>
+    cmd: solr-precreate geoblacklight /configsets/geoblacklight
+    files:
+      # <% Dir.glob('solr/conf/**/*').select { |file| File.file?(file) }.each do |file| %>
+      - <%= file %>:/configsets/geoblacklight/<%= file.delete_prefix('solr/') %>
+      # <% end %>
+    volumes:
+      - geoblacklight-solr_data:/var/solr

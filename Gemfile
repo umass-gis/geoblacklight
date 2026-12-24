@@ -2,7 +2,7 @@
 
 source 'https://rubygems.org'
 
-ruby file: '.ruby-version'
+ruby '3.3.14'
 
 gem 'blacklight'
 gem 'blacklight_range_limit'
@@ -24,10 +24,12 @@ gem 'vite_rails'
 
 group :production do
   gem 'solid_queue'
+  gem 'thruster'
 end
 
 group :development do
   gem 'brakeman', require: false
+  gem 'kamal', require: false
   gem 'listen'
   gem 'rack-mini-profiler'
   gem 'rubocop', require: false

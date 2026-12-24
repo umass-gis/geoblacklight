@@ -1,0 +1,21 @@
+on:
+  workflow_call:
+concurrency:
+  group: ghcr
+  cancel-in-progress: true
+jobs:
+  ghcr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - run: bundle exec kamal build push
+        env:
+          KAMAL_REGISTRY_PASSWORD: ${{ github.token }}
+      - uses: actions/delete-package-versions@v5
+        with:
+          package-name: ${{ github.event.repository.name }}
+          package-type: container
+          min-versions-to-keep: 1
