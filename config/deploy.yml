@@ -21,8 +21,10 @@ proxy:
   host: geodata.library.umass.edu
 env:
   clear:
+    RAILS_MAX_THREADS: 3
     SOLR_URL: "http://geoblacklight-solr:8983/solr/geoblacklight"
     TZ: America/New_York
+    WEB_CONCURRENCY: auto
   secret:
     - RAILS_MASTER_KEY
 ssh:
