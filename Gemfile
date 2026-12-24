@@ -2,7 +2,7 @@
 
 source 'https://rubygems.org'
 
-ruby '3.3.14'
+ruby '4.0.10'
 
 gem 'blacklight'
 gem 'blacklight_range_limit'
@@ -12,7 +12,7 @@ gem 'dotenv-rails'
 gem 'geoblacklight', '~> 4.5.0'
 gem 'jbuilder'
 gem 'jquery-rails'
-gem 'json', '< 3'
+gem 'json'
 gem 'puma'
 gem 'rails', '~> 8.1.0'
 gem 'rsolr'
