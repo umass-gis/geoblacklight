@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "@geoblacklight/frontend": "< 5",
+    "@geoblacklight/frontend": "< 6",
     "blacklight-range-limit": "*"
   },
   "devDependencies": {
