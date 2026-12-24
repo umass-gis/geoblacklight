@@ -7,7 +7,7 @@ ruby '3.3.14'
 gem 'blacklight'
 gem 'blacklight_range_limit'
 gem 'bootsnap', require: false
-gem 'bootstrap', '~> 4.6.0'
+gem 'bootstrap', '~> 5.3.0'
 gem 'dotenv-rails'
 gem 'geoblacklight', '~> 4.5.0'
 gem 'jbuilder'
