@@ -7,7 +7,7 @@
 
 # For a containerized dev environment, see Dev Containers: https://guides.rubyonrails.org/getting_started_with_devcontainer.html
 
-FROM ruby:3.3.14-slim@sha256:235852a5d3529a82660db16a96a8fb0360674bda461c2a031ade70a390da2039 AS base
+FROM ruby:3.4.13-slim@sha256:b52345aadece7434239b7d331ac4e812e79ebbb1d27b9180b2c2685e880fdd8d AS base
 
 # Rails app lives here
 WORKDIR /rails
