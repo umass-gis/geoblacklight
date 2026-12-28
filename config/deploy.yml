@@ -36,10 +36,10 @@ accessories:
   solr:
     image: solr:10.1.0
     host: <%= server %>
-    cmd: solr-precreate geoblacklight /configsets/geoblacklight
+    cmd: solr-precreate geoblacklight /opt/solr/conf
     files:
       # <% Dir.glob('solr/conf/**/*').select { |file| File.file?(file) }.each do |file| %>
-      - <%= file %>:/configsets/geoblacklight/<%= file.delete_prefix('solr/') %>
+      - <%= file %>:/opt/solr/conf<%= file.delete_prefix('solr/conf') %>
       # <% end %>
     volumes:
       - geoblacklight-solr_data:/var/solr
