@@ -33,9 +33,19 @@ RSpec.configure do |config|
   solr = nil
 
   config.before(:suite) do
-    solr = SolrWrapper::Instance.new
-    solr.start
-    solr.create(solr.config.collection_options)
+    solr = Process.spawn(Rails.root.join('bin/solr').to_s,
+                         out: Rails.root.join('log/test.log').to_s,
+                         err: %i[child out])
+
+    ready = 60.times.any? do |attempt|
+      sleep 1 unless attempt.zero?
+      raise 'bin/solr exited before Solr was ready' if Process.wait(solr, Process::WNOHANG)
+
+      Blacklight.default_index.ping
+    rescue StandardError
+      # ignored
+    end
+    raise 'Timed out waiting for Solr core' unless ready
   end
 
   config.before do
@@ -48,7 +58,9 @@ RSpec.configure do |config|
   at_exit do
     next if solr.nil?
 
-    solr.delete(solr.config.collection_options[:name])
-    solr.stop
+    Process.kill('TERM', solr)
+    Process.wait(solr)
+  rescue Errno::ESRCH, Errno::ECHILD
+    # Already exited
   end
 end
