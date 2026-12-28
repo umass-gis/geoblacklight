@@ -21,8 +21,10 @@ proxy:
   host: geodata.library.umass.edu
 env:
   clear:
+    RAILS_MAX_THREADS: 3
     SOLR_URL: "http://geoblacklight-solr:8983/solr/geoblacklight"
     TZ: America/New_York
+    WEB_CONCURRENCY: auto
   secret:
     - RAILS_MASTER_KEY
 ssh:
@@ -34,10 +36,10 @@ accessories:
   solr:
     image: solr:10.1.0
     host: <%= server %>
-    cmd: solr-precreate geoblacklight /configsets/geoblacklight
+    cmd: solr-precreate geoblacklight /opt/solr/conf
     files:
       # <% Dir.glob('solr/conf/**/*').select { |file| File.file?(file) }.each do |file| %>
-      - <%= file %>:/configsets/geoblacklight/<%= file.delete_prefix('solr/') %>
+      - <%= file %>:/opt/solr/conf<%= file.delete_prefix('solr/conf') %>
       # <% end %>
     volumes:
       - geoblacklight-solr_data:/var/solr
