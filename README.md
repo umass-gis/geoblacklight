@@ -12,7 +12,7 @@ managed and hosted by the University Libraries.
    ```bash
    brew install mise
    # follow any first time setup instructions
-   mise settings add idiomatic_version_file_enable_tools java node ruby
+   mise settings add idiomatic_version_file_enable_tools node ruby
    ```
 
 2. Clone the repository.
@@ -22,7 +22,7 @@ managed and hosted by the University Libraries.
    cd geoblacklight
    ```
 
-3. Install java, node and ruby via mise.
+3. Install node and ruby via mise.
 
    ```bash
    mise install
