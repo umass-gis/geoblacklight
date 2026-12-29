@@ -9,7 +9,7 @@ gem 'blacklight_range_limit'
 gem 'bootsnap', require: false
 gem 'bootstrap', '~> 4.6.0'
 gem 'dotenv-rails'
-gem 'geoblacklight', '~> 4.5.0'
+gem 'geoblacklight', '~> 5.4.0'
 gem 'jbuilder'
 gem 'jquery-rails'
 gem 'json'
